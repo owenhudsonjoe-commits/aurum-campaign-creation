@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart";
 import { useWishlist } from "@/lib/wishlist";
 import { useRecentlyViewed } from "@/lib/recentlyViewed";
 import { ShoppingBag, Heart, ChevronDown, ArrowRight, Ruler, Phone, Shield, Truck, RefreshCcw, Zap, Clock, CreditCard } from "lucide-react";
+import { Product360Viewer } from "@/components/Product360Viewer";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
