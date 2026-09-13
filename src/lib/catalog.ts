@@ -286,9 +286,16 @@ export async function hydrateCatalogFromCloud() {
   if (!remote) return;
 
   applyingRemote = true;
+  const remoteCollections = (remote.collections as string[]) ?? [];
+  // Always keep the built-in collections available (shop filters + admin),
+  // even if the saved cloud snapshot was written before they existed.
+  const collections = [...DEFAULT_COLLECTIONS];
+  for (const name of remoteCollections) {
+    if (!collections.some((c) => c.toLowerCase() === name.toLowerCase())) collections.push(name);
+  }
   useCatalog.setState({
     products: (remote.products as Product[]) ?? PRODUCTS,
-    collections: (remote.collections as string[]) ?? DEFAULT_COLLECTIONS,
+    collections,
     banners: (remote.banners as StoreBanner[]) ?? DEFAULT_BANNERS,
     settings: { ...DEFAULT_SETTINGS, ...(remote.settings as Partial<SiteSettings>) },
   });
