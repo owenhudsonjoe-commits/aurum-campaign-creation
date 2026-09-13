@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart";
 import { useWishlist } from "@/lib/wishlist";
 import { useRecentlyViewed } from "@/lib/recentlyViewed";
 import { ShoppingBag, Heart, ChevronDown, ArrowRight, Ruler, Phone, Shield, Truck, RefreshCcw, Zap, Clock, CreditCard } from "lucide-react";
+import { Product360Viewer } from "@/components/Product360Viewer";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -108,23 +109,23 @@ function ProductPage() {
         <div className="max-w-[1400px] mx-auto px-5 md:px-10 py-8 pb-16">
           <div className="grid md:grid-cols-2 lg:grid-cols-[1fr_460px] gap-8 lg:gap-16">
 
-            {/* Image gallery */}
+            {/* 3D image viewer */}
             <div className="space-y-2">
-              <div className="relative overflow-hidden bg-muted aspect-[3/4] group">
-                <img
-                  src={product.images[mainImage]}
-                  alt={product.name}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+              <Product360Viewer
+                images={product.images.length ? product.images : [""]}
+                alt={product.name}
+                index={mainImage}
+                onIndexChange={setMainImage}
+              >
                 {product.badge && (
-                  <div className="absolute top-4 left-4 z-10">
+                  <div className="absolute top-4 left-4 z-10 pointer-events-none">
                     <span className="bg-foreground text-background text-[9px] font-semibold uppercase tracking-widest px-3 py-1.5">
                       {product.badge}
                     </span>
                   </div>
                 )}
                 {product.discountPercent && (
-                  <div className="absolute top-4 right-14 z-10">
+                  <div className="absolute top-4 right-14 z-10 pointer-events-none">
                     <span className="bg-red-600 text-white text-[9px] font-bold uppercase px-2 py-1.5">
                       -{product.discountPercent}%
                     </span>
@@ -132,12 +133,12 @@ function ProductPage() {
                 )}
                 <button
                   onClick={() => toggleWishlist(product)}
-                  className="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center bg-background/80 backdrop-blur hover:bg-background transition-colors"
+                  className="absolute top-4 right-4 z-20 w-9 h-9 flex items-center justify-center bg-background/80 backdrop-blur hover:bg-background transition-colors"
                   aria-label="Wishlist"
                 >
                   <Heart className={`h-4 w-4 ${wishlisted ? "fill-foreground text-foreground" : "text-foreground"}`} strokeWidth={1.8} />
                 </button>
-              </div>
+              </Product360Viewer>
 
               {product.images.length > 1 && (
                 <div className="flex gap-2 flex-wrap">

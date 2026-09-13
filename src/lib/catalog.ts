@@ -58,6 +58,7 @@ export const DEFAULT_COLLECTIONS = [
   "Daily Wear",
   "Men's",
   "Cultural Fusion",
+  "Saree",
 ];
 
 export const DEFAULT_SETTINGS: SiteSettings = {
